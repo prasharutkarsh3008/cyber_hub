@@ -3,6 +3,15 @@
 import { OSVersion } from '../types';
 
 let audioCtx: AudioContext | null = null;
+let globalSoundEnabled = true;
+
+export function setGlobalSoundEnabled(enabled: boolean) {
+  globalSoundEnabled = enabled;
+}
+
+export function isGlobalSoundEnabled(): boolean {
+  return globalSoundEnabled;
+}
 
 function getAudioContext(): AudioContext {
   if (!audioCtx) {
@@ -19,6 +28,7 @@ function getAudioContext(): AudioContext {
  * Synthesizes Windows 7 Aero Glass Startup Chime using crystalline Web Audio API oscillators
  */
 export function playWin7StartupChime() {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -53,6 +63,7 @@ export function playWin7StartupChime() {
  * Plays appropriate chime when switching OS framework
  */
 export function playOSSwitchSFX(targetOS: OSVersion) {
+  if (!globalSoundEnabled) return;
   if (targetOS === 'win7') {
     playWin7StartupChime();
   } else {
@@ -64,6 +75,7 @@ export function playOSSwitchSFX(targetOS: OSVersion) {
  * Synthesizes Windows XP Startup Chime using Web Audio API harmonic oscillators
  */
 export function playBootSound() {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -98,6 +110,7 @@ export function playBootSound() {
  * Start Session Button Click SFX - Sharp tactile mechanical switch + rising power synth tone
  */
 export function playStartSessionSFX() {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -145,6 +158,7 @@ export function playStartSessionSFX() {
  * Retro WinXP UI Click SFX
  */
 export function playClickSFX() {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -172,6 +186,7 @@ export function playClickSFX() {
  * MSN Messenger Nudge sound (loud vibrating alert synth)
  */
 export function playNudgeSFX() {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -202,6 +217,7 @@ export function playNudgeSFX() {
  * CS 1.6 Gunshot SFX Synthesizer
  */
 export function playGunshotSFX(type: 'awp' | 'ak47' | 'deagle' | 'knife' = 'ak47') {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -282,6 +298,7 @@ export function playGunshotSFX(type: 'awp' | 'ak47' | 'deagle' | 'knife' = 'ak47
  * CS Headshot metallic ding SFX
  */
 export function playHeadshotSFX() {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -310,6 +327,7 @@ export function playHeadshotSFX() {
  * Counter-Strike Radio Beep SFX
  */
 export function playCSRadioSFX() {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -337,6 +355,7 @@ export function playCSRadioSFX() {
  * 56k Modem dialup sound synthesis snippet
  */
 export function playModemDialSFX() {
+  if (!globalSoundEnabled) return;
   try {
     const ctx = getAudioContext();
     const now = ctx.currentTime;

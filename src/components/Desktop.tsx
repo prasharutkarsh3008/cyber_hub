@@ -257,7 +257,7 @@ export const Desktop: React.FC<DesktopProps> = ({
 
             {/* Real Active Session IDs Counter */}
             <div
-              className="bg-black/60 backdrop-blur-md border border-emerald-400/40 px-3 py-1 rounded-md text-xs font-medium text-emerald-300 flex items-center gap-2 shadow-lg"
+              className="bg-black/60 backdrop-blur-md border border-emerald-400/40 px-2.5 py-1 rounded-md text-xs font-medium text-emerald-300 flex items-center gap-1.5 shadow-lg"
               title={`Total Active Session IDs: ${activeSessionsCount}\nYour Session ID: ${sessionTracker.getSessionId()}\nActive Session List: ${activeSessionIds.join(', ')}`}
             >
               <span className="relative flex h-2 w-2">
@@ -265,9 +265,7 @@ export const Desktop: React.FC<DesktopProps> = ({
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
               <Users className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span className="font-bold">
-                {activeSessionsCount} {activeSessionsCount === 1 ? 'Active Session ID' : 'Active Session IDs'} Online
-              </span>
+              <span className="font-mono font-bold text-emerald-400 text-xs">{activeSessionsCount}</span>
             </div>
           </div>
         </div>

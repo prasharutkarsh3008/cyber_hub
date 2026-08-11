@@ -7,7 +7,7 @@ import { CRTOverlay } from './components/CRTOverlay';
 import { WindowFrame } from './components/WindowFrame';
 import { Desktop } from './components/Desktop';
 import { Taskbar } from './components/Taskbar';
-import { playOSSwitchSFX } from './services/audioService';
+import { playOSSwitchSFX, setGlobalSoundEnabled } from './services/audioService';
 
 import { WinampPlayer } from './components/WinampPlayer';
 import { WinampPlaylist } from './components/WinampPlaylist';
@@ -29,6 +29,10 @@ export default function App() {
   const [isBooted, setIsBooted] = useState(false);
   const [crtEnabled, setCrtEnabled] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
+
+  useEffect(() => {
+    setGlobalSoundEnabled(soundEnabled);
+  }, [soundEnabled]);
   const [showTicker, setShowTicker] = useState(true);
   const [osVersion, setOsVersion] = useState<OSVersion>('xp');
   const [currentTheme, setCurrentTheme] = useState<ThemeId>('metallic');
@@ -651,6 +655,8 @@ export default function App() {
         onRestartSystem={() => setIsBooted(false)}
         currentThemeId={currentTheme}
         showTicker={showTicker}
+        soundEnabled={soundEnabled}
+        onToggleSound={() => setSoundEnabled(!soundEnabled)}
         osVersion={osVersion}
         onChangeOSVersion={handleChangeOSVersion}
         onMinimizeAll={handleMinimizeAll}

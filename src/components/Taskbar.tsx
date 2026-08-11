@@ -6,6 +6,7 @@ import {
   Monitor,
   Power,
   Volume2,
+  VolumeX,
   Tv,
   Sparkles,
   Search,
@@ -29,6 +30,8 @@ interface TaskbarProps {
   onRestartSystem: () => void;
   currentThemeId?: string;
   showTicker?: boolean;
+  soundEnabled?: boolean;
+  onToggleSound?: () => void;
   osVersion?: OSVersion;
   onChangeOSVersion?: (os: OSVersion) => void;
   onMinimizeAll?: () => void;
@@ -44,6 +47,8 @@ export const Taskbar: React.FC<TaskbarProps> = ({
   onRestartSystem,
   currentThemeId = 'bliss',
   showTicker = true,
+  soundEnabled = true,
+  onToggleSound,
   osVersion = 'xp',
   onChangeOSVersion,
   onMinimizeAll,
@@ -436,7 +441,19 @@ export const Taskbar: React.FC<TaskbarProps> = ({
             <span className="hidden sm:inline">CRT</span>
           </button>
 
-          <Volume2 className="w-4 h-4 text-sky-200" />
+          <button
+            onClick={() => {
+              if (onToggleSound) onToggleSound();
+            }}
+            className="hover:scale-110 active:scale-95 transition cursor-pointer p-0.5 rounded hover:bg-white/10"
+            title={soundEnabled ? 'System SFX Enabled (Click to Mute)' : 'System SFX Muted (Click to Enable)'}
+          >
+            {soundEnabled ? (
+              <Volume2 className="w-4 h-4 text-sky-200" />
+            ) : (
+              <VolumeX className="w-4 h-4 text-red-400" />
+            )}
+          </button>
 
           {/* Clock & Date */}
           <div className="flex flex-col items-end leading-none font-mono">
