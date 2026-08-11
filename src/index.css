@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  :root {
+    --xp-blue-primary: #245edb;
+    --xp-blue-gradient: linear-gradient(180deg, #245edb 0%, #3f8cf3 50%, #1941a5 100%);
+    --xp-start-btn: linear-gradient(180deg, #3c9d3c 0%, #5db45d 50%, #3c9d3c 100%);
+    --winamp-bg: #000000;
+    --winamp-green: #22FF66;
+    --winamp-yellow: #ffcc00;
+    --glass-bg: rgba(0, 0, 0, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.2);
+  }
+
+  body {
+    user-select: none;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #000000;
+    color: #ffffff;
+  }
+}
+
+/* CRT Scanline overlay */
+.crt-scanlines {
+  background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 4px 100%;
+  pointer-events: none;
+}
+
+/* Immersive Glassmorphism Windows style */
+.xp-window {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+  border-radius: 12px;
+}
+
+.xp-titlebar {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.8) 0%, rgba(30, 58, 138, 0.8) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.xp-titlebar-inactive {
+  background: linear-gradient(90deg, rgba(51, 65, 85, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Winamp Digital VFD Display */
+.winamp-screen {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 12px rgba(34, 255, 102, 0.15);
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Glowing green text utility */
+.text-winamp-green {
+  color: #22FF66;
+  text-shadow: 0 0 8px rgba(34, 255, 102, 0.6);
+}
+
+.bg-winamp-green {
+  background-color: #22FF66;
+  box-shadow: 0 0 8px #22FF66;
+}
+
+/* Custom Winamp scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B82F6;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 12s linear infinite;
+}
+
+/* Nudge shake animation for MSN Messenger */
+@keyframes nudge-shake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-10px, 8px) rotate(-2deg); }
+  40% { transform: translate(10px, -8px) rotate(2deg); }
+  60% { transform: translate(-8px, -6px) rotate(-1deg); }
+  80% { transform: translate(8px, 6px) rotate(1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-nudge {
+  animation: nudge-shake 0.4s ease-in-out infinite;
+}

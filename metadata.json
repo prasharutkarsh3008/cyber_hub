@@ -1,0 +1,6 @@
+{
+  "name": "Sunrise Cyber Cafe - PC-04",
+  "description": "Nostalgic Windows XP & Winamp 2.9 glassmorphism cyber cafe desktop with YouTube playlist music player, boot system, retro browser, games, and chat apps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
